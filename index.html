@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title data-key="pageTitle">Tu hogar en el espacio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Herramienta educativa para diseñar hábitats espaciales — recursos, retos y herramientas para estudiantes." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Exo+2:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+      /* 
+      ==============================================
+      --- GLOBAL STYLES & VARIABLES ---
+      ==============================================
+      */
+      :root {
+        --accent: #0071e3;
+        --yellow: #ffeb3b;
+        --green: #1BFD9C;
+        --card: rgba(10, 10, 12, 0.85);
+        --background-dark: #0a0a0c;
+        --text-light: #e6e6e6;
+        --text-dark: #111;
+        --border-color: rgba(255, 255, 255, 0.1);
+        --font-primary: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        --font-headings: 'Exo 2', sans-serif;
+      }
+
+      html {
+        font-family: var(--font-primary);
+        color: var(--text-light);
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        background: #000;
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3, h4 {
+        font-family: var(--font-headings);
+        font-weight: 700;
+      }
+
+      .section-title {
+        text-align: center;
+        color: var(--yellow);
+        font-size: 2.8rem;
+        margin-bottom: 3rem;
+        text-shadow: 0 0 15px rgba(255, 235, 59, 0.3);
+      }
+
+      .hidden-for-animation {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out, filter 0.6s ease-out;
+      }
+
+      .visible {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+
+      /* 
+      ==============================================
+      --- NAVBAR STYLES ---
+      ==============================================
+      */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.6);
+        border-bottom: 1px solid var(--border-color);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 0.8rem 1.25rem;
+        transition: background 0.3s ease;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      nav .logo img {
+        height: 56px;
+        border-radius: 8px;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+
+      nav .logo img:hover {
+        transform: scale(1.1);
+      }
+
+      nav .menu {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+
+      nav .menu li { display: inline-block; }
+      nav .menu li a { text-decoration: none; }
+
+      nav .menu li a button {
+        font-size: 15px;
+        padding: 0.7em 1.8em;
+        letter-spacing: 0.06em;
+        position: relative;
+        font-family: inherit;
+        border-radius: 0.6em;
+        overflow: hidden;
+        transition: all 0.3s;
+        line-height: 1.4em;
+        border: 2px solid var(--green);
+        background: linear-gradient(to right, rgba(27, 253, 156, 0.1) 1%, transparent 40%, transparent 60%, rgba(27, 253, 156, 0.1) 100%);
+        color: var(--green);
+        cursor: pointer;
+        box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.4), 0 0 9px 3px rgba(27, 253, 156, 0.1);
+      }
+
+      nav .menu li a button:hover {
+        color: #82ffc9;
+        box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.6), 0 0 9px 3px rgba(27, 253, 156, 0.2);
+        transform: translateY(-2px);
+      }
+
+      nav .menu li a button:before {
+        content: "";
+        position: absolute;
+        left: -4em;
+        width: 4em;
+        height: 100%;
+        top: 0;
+        transition: transform .4s ease-in-out;
+        background: linear-gradient(to right, transparent 1%, rgba(27, 253, 156, 0.1) 40%, rgba(27, 253, 156, 0.1) 60%, transparent 100%);
+      }
+
+      nav .menu li a button:hover:before { transform: translateX(15em); }
+
+      .language-selector select {
+          background: rgba(10,10,12,0.85);
+          color: #fff;
+          padding: 0.6em;
+          border: 1px solid var(--green);
+          border-radius: 0.6em;
+          cursor: pointer;
+          font-family: inherit;
+          font-size: 14px;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          transition: border-color 0.3s ease;
+      }
+      .language-selector select:hover {
+        border-color: #82ffc9;
+      }
+      .language-selector option {
+          background: #000;
+      }
+
+      /* 
+      ==============================================
+      --- HERO SECTION ---
+      ==============================================
+      */
+      .hero { 
+        text-align: center; 
+        padding: 6.5rem 1rem 4rem 1rem; 
+        z-index: 1; 
+        position: relative; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+      }
+      .hero h1 { 
+        font-size: 4rem; 
+        font-weight: 800; 
+        margin-bottom: 0.6rem; 
+        text-shadow: 0 6px 30px rgba(0,0,0,0.7); 
+        color: var(--yellow); 
+        font-family: var(--font-headings);
+      }
+      .hero p.lead { 
+        font-size: 1.25rem; 
+        color: var(--text-light); 
+        max-width: 820px; 
+        margin: 0.25rem auto 1.6rem auto; 
+        line-height: 1.7; 
+      }
+      .subline { 
+        color: #cfd8ff; 
+        opacity: 0.9; 
+        font-size: 0.95rem; 
+        margin-bottom: 1.2rem; 
+      }
+
+      .button { 
+        width: 200px; 
+        height: 52px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        gap: 10px; 
+        background-color: rgb(161, 255, 20); 
+        border-radius: 30px; 
+        color: var(--text-dark); 
+        font-weight: 700; 
+        border: none; 
+        position: relative; 
+        cursor: pointer; 
+        transition: all .3s; 
+        margin: 0 auto; 
+        text-decoration: none; 
+        box-shadow: 0 10px 30px rgba(161, 255, 20, 0.25); 
+        font-size: 1rem;
+      }
+      .button:hover { 
+        background: rgb(192, 255, 20); 
+        transform: translateY(-3px); 
+        box-shadow: 0 15px 35px rgba(161, 255, 20, 0.35);
+      }
+      .button:active { transform: scale(0.98); }
+      .svgIcon { height: 26px; width: 26px; transition: 1.2s; }
+      .compass { fill: var(--text-dark); }
+      .button:hover .svgIcon { transform: rotate(250deg); }
+
+      /* 
+      ==============================================
+      --- GENERAL SECTION & COLUMN STYLES ---
+      ==============================================
+      */
+      .section { 
+        padding: 5rem 1rem; 
+        max-width: 1200px; 
+        margin: 0 auto; 
+      }
+      .columns { 
+        display: flex; 
+        flex-wrap: wrap; 
+        gap: 2rem; 
+        justify-content: center; 
+      }
+      .column { 
+        flex: 1 1 350px; 
+        background: var(--card); 
+        padding: 28px; 
+        border-radius: 14px; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6); 
+        transition: transform 0.25s ease, box-shadow 0.25s ease; 
+        min-width: 280px; 
+        border: 1px solid var(--border-color);
+      }
+      .column:hover { 
+        transform: translateY(-6px); 
+        box-shadow: 0 18px 40px rgba(0,0,0,0.65); 
+      }
+      .column h2 { 
+        color: var(--yellow); 
+        font-size: 1.8rem;
+        margin-top: 0;
+      }
+
+      /* 
+      ==============================================
+      --- IMAGE CAROUSEL STYLES ---
+      ==============================================
+      */
+      .imagenes { 
+        width: 100%; 
+        max-width: 350px;
+        height: 500px; 
+        background: var(--background-dark); 
+        border-radius: 12px; 
+        overflow: hidden; 
+        position: relative; 
+        border: 1px solid var(--border-color);
+        margin: 0 auto;
+      }
+      .cinta { 
+        display: flex; 
+        flex-direction: column; 
+        width: 100%; 
+        animation: moverVertical 20s linear infinite; 
+      }
+      .cinta img { 
+        width: 100%; 
+        height: 250px; 
+        object-fit: cover; 
+        border-radius: 6px; 
+        margin: 12px 0; 
+      }
+      @keyframes moverVertical { 
+        0% { transform: translateY(0); } 
+        100% { transform: translateY(-50%); } 
+      }
+      .imagenes:hover .cinta { animation-play-state: paused; }
+
+      .controles { 
+        margin-top: 12px; 
+        text-align: center; 
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .controles button { 
+        background: var(--accent); 
+        border: none; 
+        color: #fff; 
+        font-weight: 700; 
+        padding: 8px 14px; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        transition: 0.2s; 
+        font-size: 1.2rem;
+      }
+      .controles button:hover { 
+        transform: translateY(-3px); 
+        background: #005bb5; 
+        box-shadow: 0 5px 15px rgba(0, 113, 227, 0.4);
+      }
+
+      /* 
+      ==============================================
+      --- INFO CARDS SECTION ---
+      ==============================================
+      */
+      .info-section { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+        gap: 2rem; 
+        margin-top: 3rem; 
+        justify-items: center; 
+      }
+      .card { 
+        width: 100%; 
+        max-width: 320px; 
+        min-height: 230px; 
+        background: linear-gradient(145deg, #1a1f24, #243137); 
+        position: relative; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: center; 
+        align-items: center; 
+        border-radius: 16px; 
+        overflow: hidden; 
+        transition: all 0.5s ease-in-out; 
+        padding: 1.5rem; 
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65); 
+        border: 1px solid var(--border-color);
+      }
+      .card:hover { 
+        transform: scale(1.05) translateY(-6px); 
+        box-shadow: 0 18px 45px rgba(189, 159, 103, 0.35); 
+      }
+      .card .border { 
+        position: absolute; 
+        inset: 0px; 
+        border: 2px solid #bd9f67; 
+        opacity: 0; 
+        transform: rotate(10deg); 
+        transition: all 0.5s ease-in-out; 
+        border-radius: 14px; 
+      }
+      .card:hover .border { 
+        inset: 10px; 
+        opacity: 1; 
+        transform: rotate(0); 
+      }
+      .card h3 { 
+        color: #f5d27a; 
+        font-size: 1.35rem; 
+        margin-bottom: 0.6rem; 
+        text-align: center; 
+        font-weight: 700; 
+        text-shadow: 0px 2px 12px rgba(189, 159, 103, 0.4); 
+      }
+      .card p { 
+        font-size: 1rem; 
+        color: #d1d5db; 
+        line-height: 1.6; 
+        text-align: center; 
+        margin: 0; 
+      }
+      .card:hover h3, .card:hover p { 
+        color: #fff8e7; 
+        text-shadow: 0px 0px 12px rgba(255, 215, 140, 0.7); 
+      }
+      
+      /* 
+      ==============================================
+      --- NEW: TECHNOLOGY ACCORDION SECTION ---
+      ==============================================
+      */
+      .accordion-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .accordion-item {
+        background: var(--card);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .accordion-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 1.5rem;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.05);
+        transition: background 0.3s ease;
+      }
+      .accordion-header:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .accordion-header h3 {
+        margin: 0;
+        color: var(--green);
+        font-size: 1.25rem;
+      }
+      .accordion-icon {
+        font-size: 1.5rem;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .accordion-item.active .accordion-icon {
+        transform: rotate(45deg);
+      }
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+      }
+      .accordion-content p {
+        padding: 0 1.5rem 1.2rem;
+        margin: 0;
+        font-size: 1rem;
+        color: var(--text-light);
+      }
+
+      /* 
+      ==============================================
+      --- NEW: PROJECT TIMELINE SECTION ---
+      ==============================================
+      */
+      .timeline {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem 0;
+      }
+      .timeline::after {
+        content: '';
+        position: absolute;
+        width: 4px;
+        background-color: var(--yellow);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -2px;
+        box-shadow: 0 0 15px var(--yellow);
+      }
+      .timeline-container {
+        padding: 10px 40px;
+        position: relative;
+        background-color: inherit;
+        width: 50%;
+      }
+      .timeline-container.left { left: 0; }
+      .timeline-container.right { left: 50%; }
+      .timeline-container::after {
+        content: '';
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        right: -12px;
+        background-color: white;
+        border: 4px solid var(--yellow);
+        top: 15px;
+        border-radius: 50%;
+        z-index: 1;
+      }
+      .timeline-container.right::after { left: -14px; }
+      .timeline-content {
+        padding: 20px 30px;
+        background-color: var(--card);
+        position: relative;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+      }
+      .timeline-content h3 {
+        margin-top: 0;
+        color: var(--green);
+      }
+
+      /* 
+      ==============================================
+      --- NEW: PARTNERS SECTION ---
+      ==============================================
+      */
+      .partners-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+      .partner-logo {
+        height: 60px;
+        filter: grayscale(100%) brightness(3);
+        opacity: 0.7;
+        transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+      }
+      .partner-logo:hover {
+        filter: grayscale(0%) brightness(1);
+        opacity: 1;
+        transform: scale(1.1);
+      }
+
+      /* 
+      ==============================================
+      --- NEW: CONTACT FORM SECTION ---
+      ==============================================
+      */
+      .contact-form {
+        max-width: 700px;
+        margin: 2rem auto;
+        padding: 2.5rem;
+        background: var(--card);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--green);
+        font-weight: bold;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        background: rgba(0,0,0,0.3);
+        color: var(--text-light);
+        font-family: inherit;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--green);
+        box-shadow: 0 0 10px rgba(27, 253, 156, 0.3);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      .submit-btn {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: var(--text-dark);
+        background-color: var(--yellow);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.3s;
+      }
+      .submit-btn:hover {
+        background-color: #fff59d;
+        transform: translateY(-2px);
+      }
+
+      /* 
+      ==============================================
+      --- NEW: EXPANDED FOOTER ---
+      ==============================================
+      */
+      .site-footer {
+        background: var(--background-dark);
+        padding: 4rem 1rem;
+        border-top: 2px solid var(--yellow);
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+      }
+      .footer-column h4 {
+        color: var(--yellow);
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+      }
+      .footer-column p, .footer-column ul, .footer-column li {
+        color: #aaa;
+        font-size: 0.95rem;
+      }
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-column ul li {
+        margin-bottom: 0.7rem;
+      }
+      .footer-column a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+      .footer-column a:hover {
+        color: var(--green);
+      }
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .social-links a {
+        font-size: 1.5rem;
+      }
+      .footer-bottom {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-color);
+        color: #777;
+        font-size: 0.9rem;
+      }
+
+      /* 
+      ==============================================
+      --- RESPONSIVE DESIGN STYLES ---
+      ==============================================
+      */
+      @media (max-width: 880px) {
+        .column { flex: 1 1 100%; max-width: 720px; }
+        .hero h1 { font-size: 3rem; }
+        .section-title { font-size: 2.2rem; }
+        .timeline::after { left: 31px; }
+        .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+        .timeline-container.right { left: 0%; }
+        .timeline-container::after { left: 18px; }
+      }
+
+      @media (max-width: 480px) {
+        .hero { padding-top: 4.5rem; min-height: 60vh; }
+        .hero h1 { font-size: 2.5rem; }
+        .button { width: 180px; height: 48px; }
+        .imagenes { width: 100%; height: 400px; }
+        nav .menu {
+          /* Basic mobile menu example - can be expanded with JS */
+          display: none; 
+        }
+      }
+    </style>
+</head>
+<body>
+    <!-- VIDEO FONDO -->
+    <video autoplay loop muted playsinline style="position:fixed; right:0; bottom:0; min-width:100vw; min-height:100vh; object-fit:cover; z-index:-1;">
+      <source src="img/WhatsApp Video 2025-09-30 at 10.15.12.mp4" type="video/mp4">
+    </video>
+
+    <!-- NAVBAR -->
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="img/WhatsApp Image 2025-09-14 at 16.39.04.jpeg" alt="Logo" />
+        </div>
+        <ul class="menu">
+          <li><a href="#inicio"><button data-key="navHome">Inicio</button></a></li>
+          <li><a href="integrantes.html"><button data-key="navMembers">Integrantes</button></a></li>
+          <li><a href="proyecto.html"><button data-key="navProject">Nuestro proyecto</button></a></li>
+          <li class="language-selector">
+              <select id="language-switcher">
+                  <option value="es">Español</option>
+                  <option value="en">English</option>
+              </select>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <h1 data-key="heroTitle">Tu hogar en el espacio</h1>
+      <p class="lead" data-key="heroSubtitle">Una plataforma educativa para explorar, diseñar y construir el futuro de la humanidad en Marte. Únete al reto y conviértete en un pionero espacial.</p>
+      <a href="integrantes.html" class="button">
+        <svg class="svgIcon" viewBox="0 0 512 512">
+          <path class="compass"
+            d="M256 8C119 8 8 119 8 256s111 248 248
+                248 248-111 248-248S393 8 256 8zm0
+                448c-110.5 0-200-89.5-200-200S145.5
+                56 256 56s200 89.5 200 200-89.5 200-200
+                200zm92-308l-52 140-140 52 52-140 140-52zm-92
+                100a28 28 0 1 0 0 56 28 28 0 1 0 0-56z"/>
+        </svg>
+        <span data-key="heroButton">Equipo de trabajo</span>
+      </a>
+    </section>
+
+    <!-- SECCIÓN VISIÓN -->
+    <section id="vision" class="section hidden-for-animation">
+      <div class="columns">
+        <div class="column">
+          <h2 data-key="visionTitle">Visión y Misión de la NASA</h2>
+          <p><strong data-key="visionMission">Misión oficial:</strong> “NASA explores the unknown in air and space, innovates for the benefit of humanity, and inspires the world through discovery.” <em>— NASA</em></p>
+          <p><strong data-key="visionScience">Visión científica:</strong> “NASA leads the nation on a great journey of discovery, seeking new knowledge and understanding of our planet Earth, our Sun and solar system, the universe out to its farthest reaches …” <em>— NASA Science</em></p>
+          <p><strong data-key="visionValues">Valores institucionales:</strong> seguridad, integridad, inclusión, trabajo en equipo, excelencia.</p>
+          <p><strong data-key="visionInterpretation">Interpretación en español:</strong> “Explorar los secretos del universo en beneficio de todos”.</p>
+          <p><strong data-key="visionSuggested">Visión sugerida:</strong> Ser una agencia que explore lo desconocido, promueva la innovación para el bien humano e inspire a la humanidad a través del descubrimiento.</p>
+          <p><strong data-key="visionSummary">Misión resumida:</strong> La NASA explora lo desconocido en el aire y el espacio, innova en beneficio de la humanidad e inspira al mundo mediante el descubrimiento.</p>
+        </div>
+        <div class="column">
+          <h2 data-key="imagesTitle">Imágenes & Simulación</h2>
+          <div class="imagenes">
+            <div class="cinta" id="cinta-animada">
+              <img src="img/nasa-fotografía-mexico-espacio.webp" alt="Imagen satelital 1" />
+              <img src="img/WhatsApp Image 2025-09-30 at 13.24.53.jpeg" alt="Imagen satelital 2" />
+              <img src="img/WhatsApp Image 2025-09-30 at 14.29.14.jpeg" alt="Imagen satelital 3" />
+              <img src="img/ChatGPT Image 30 sept 2025, 07_08_53 p.m..png" alt="Imagen satelital 4" />
+            </div>
+          </div>
+          <div class="controles">
+            <button id="masRapido" title="Acelerar">⏩</button>
+            <button id="pausa" title="Pausar/Reanudar">⏸️</button>
+            <button id="masLento" title="Ralentizar">⏪</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SECCIÓN RETOS -->
+    <section id="retos" class="section hidden-for-animation">
+      <h2 class="section-title" data-key="challengesTitle">Retos y preguntas clave</h2>
+      <div class="info-section">
+        <div class="card"><div class="border"></div><h3 data-key="challenge1Title">1. Convivencia en el espacio</h3><p data-key="challenge1Desc">Respetar el espacio personal, comunicación clara y tareas compartidas.</p></div>
+        <div class="card"><div class="border"></div><h3 data-key="challenge2Title">2. Materiales en Marte</h3><p data-key="challenge2Desc">Regolito prensado, inflables y aleaciones ligeras como aluminio.</p></div>
+        <div class="card"><div class="border"></div><h3 data-key="challenge3Title">3. Tormentas solares</h3><p data-key="challenge3Desc">Paredes gruesas con regolito o agua, sala segura reforzada y blindaje eléctrico.</p></div>
+        <div class="card"><div class="border"></div><h3 data-key="challenge4Title">4. Vida diaria en el hábitat</h3><p data-key="challenge4Desc">Rutina estricta, recursos controlados y presión psicológica mayor.</p></div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: TECNOLOGÍAS CLAVE -->
+    <section id="tecnologia" class="section hidden-for-animation">
+      <h2 class="section-title" data-key="techTitle">Tecnologías Clave del Hábitat</h2>
+      <div class="accordion-container">
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 data-key="tech1Title">Soporte Vital Avanzado (ECLSS)</h3>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-content">
+            <p data-key="tech1Desc">Nuestro sistema de Soporte Vital y Control Ambiental (ECLSS) recicla el 98% del agua, regenera el oxígeno a partir del CO₂ exhalado y gestiona los residuos para producir nutrientes para cultivos hidropónicos. Es un ecosistema cerrado en miniatura.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 data-key="tech2Title">Generación de Energía Sostenible</h3>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-content">
+            <p data-key="tech2Desc">Utilizamos paneles solares de película delgada de alta eficiencia, diseñados para capturar la luz solar difusa de Marte, complementados con un pequeño generador de radioisótopos (RTG) para energía nocturna y durante tormentas de polvo.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 data-key="tech3Title">Construcción con Impresión 3D y Regolito</h3>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-content">
+            <p data-key="tech3Desc">La estructura principal del hábitat se imprime in-situ utilizando regolito marciano (la tierra local) mezclado con un polímero reciclable. Esto reduce drásticamente la masa que necesita ser lanzada desde la Tierra, abaratando la misión.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: LÍNEA DE TIEMPO -->
+    <section id="timeline-section" class="section hidden-for-animation">
+      <h2 class="section-title" data-key="timelineTitle">Línea de Tiempo del Proyecto ORION</h2>
+      <div class="timeline">
+        <div class="timeline-container left hidden-for-animation">
+          <div class="timeline-content">
+            <h3 data-key="timeline1Title">Fase 1: Conceptualización</h3>
+            <p data-key="timeline1Desc">Definición de los objetivos del proyecto, investigación de tecnologías existentes y formación del equipo principal durante el NASA Space Apps Challenge.</p>
+          </div>
+        </div>
+        <div class="timeline-container right hidden-for-animation">
+          <div class="timeline-content">
+            <h3 data-key="timeline2Title">Fase 2: Diseño y Simulación</h3>
+            <p data-key="timeline2Desc">Creación de los modelos 3D del hábitat, simulación de las condiciones marcianas y optimización de los sistemas de soporte vital y energía.</p>
+          </div>
+        </div>
+        <div class="timeline-container left hidden-for-animation">
+          <div class="timeline-content">
+            <h3 data-key="timeline3Title">Fase 3: Prototipado a Escala</h3>
+            <p data-key="timeline3Desc">Construcción de un prototipo a escala 1:10 utilizando impresoras 3D y materiales análogos al regolito marciano para probar la integridad estructural.</p>
+          </div>
+        </div>
+        <div class="timeline-container right hidden-for-animation">
+          <div class="timeline-content">
+            <h3 data-key="timeline4Title">Fase 4: Presentación y Futuro</h3>
+            <p data-key="timeline4Desc">Presentación de los resultados y el prototipo. Planificación de futuras iteraciones y búsqueda de colaboradores para llevar el proyecto al siguiente nivel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SECCIÓN NASA SPACE APPS -->
+    <section id="spaceapps" class="section hidden-for-animation">
+      <h2 class="section-title">NASA Space Apps Challenge 2025</h2>
+      <div class="columns">
+        <div class="column">
+          <h2 data-key="generalInfoTitle">Información General</h2>
+          <p data-key="generalInfoP1">El NASA Space Apps Challenge es un hackatón global anual organizado por la NASA que convoca a científicos, ingenieros, desarrolladores, diseñadores y entusiastas para resolver retos reales usando datos abiertos de la NASA y agencias asociadas.</p>
+          <p data-key="generalInfoP2">En 2025 el lema es: <strong>“Learn, Launch, Lead”</strong>.</p>
+          <p data-key="generalInfoP3">Fechas oficiales: <strong>4 y 5 de octubre de 2025</strong>, en más de 160 países y ciudades del mundo.</p>
+          <p data-key="generalInfoP4">Los proyectos tienen 48 horas para responder a los retos usando datos satelitales y científicos de la NASA.</p>
+          <p data-key="generalInfoP5">La participación es <strong>gratuita</strong> y abierta a todo público.</p>
+        </div>
+        <div class="column">
+          <h2 data-key="neivaDetailsTitle">Detalles de Neiva, Colombia</h2>
+          <p data-key="neivaDetailsP1">Por primera vez, Neiva será sede oficial en Colombia con el evento <strong>NASA Space Apps Challenge Neiva 2025</strong>.</p>
+          <p data-key="neivaDetailsP2">Fechas locales: <strong>4 al 6 de octubre de 2025</strong> con 48 horas continuas.</p>
+          <p data-key="neivaDetailsP3">Lugar: <em>Cámara de Comercio del Huila – Centro Empresarial, Calle 21 Sur N° 25-41 Sur</em>.</p>
+          <p data-key="neivaDetailsP4">Inscripciones: abiertas desde el 17 de julio de 2025.</p>
+          <p data-key="neivaDetailsP5">Participación: individual o en equipos de hasta 5 personas.</p>
+          <p data-key="neivaDetailsP6">“Por primera vez en la historia, Neiva será sede oficial del NASA Space Apps Challenge”.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: PARTNERS -->
+    <section id="partners" class="section hidden-for-animation">
+      <h2 class="section-title" data-key="partnersTitle">Nuestros Colaboradores</h2>
+      <div class="partners-grid">
+        <!-- Logos de ejemplo. Reemplazar con los reales. -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="NASA Logo" class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Corpoica_logo.svg" alt="Agrosavia Logo" class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/USCO_logo.svg" alt="USCO Logo" class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/SpaceX_Logo_Black.svg/1280px-SpaceX_Logo_Black.svg.png" alt="SpaceX Logo" class="partner-logo" style="filter: invert(1) grayscale(100%) brightness(3);">
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: CONTACTO -->
+    <section id="contact" class="section hidden-for-animation">
+      <h2 class="section-title" data-key="contactTitle">Únete a la Misión</h2>
+      <form class="contact-form" id="contact-form">
+        <div class="form-group">
+          <label for="name" data-key="formName">Nombre Completo</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email" data-key="formEmail">Correo Electrónico</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="message" data-key="formMessage">Mensaje</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn" data-key="formSubmit">Enviar Mensaje</button>
+      </form>
+    </section>
+
+    <!-- FOOTER EXPANDIDO -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h4 data-key="footerAbout">Sobre ORION</h4>
+          <p data-key="footerAboutDesc">Un proyecto nacido en el NASA Space Apps Challenge 2025 en Neiva, Colombia, con la misión de inspirar y educar sobre el futuro de la exploración espacial.</p>
+        </div>
+        <div class="footer-column">
+          <h4 data-key="footerLinks">Enlaces Rápidos</h4>
+          <ul>
+            <li><a href="#inicio" data-key="navHome">Inicio</a></li>
+            <li><a href="#tecnologia" data-key="techTitle">Tecnologías</a></li>
+            <li><a href="#timeline-section" data-key="timelineTitle">Línea de Tiempo</a></li>
+            <li><a href="#contact" data-key="contactTitle">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4 data-key="footerSocial">Síguenos</h4>
+          <p data-key="footerSocialDesc">Mantente al día con nuestro progreso.</p>
+          <div class="social-links">
+            <a href="#" title="Twitter">X</a>
+            <a href="#" title="Instagram">IG</a>
+            <a href="#" title="LinkedIn">IN</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Proyecto ORION. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT AL FINAL DEL BODY -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- LÓGICA PARA EL CAMBIO DE IDIOMA ---
+            const translations = {
+                en: {
+                    pageTitle: "Your Home in Space",
+                    navHome: "Home",
+                    navMembers: "Team",
+                    navProject: "Our Project",
+                    heroTitle: "Your Home in Space",
+                    heroSubtitle: "An educational platform to explore, design, and build the future of humanity on Mars. Join the challenge and become a space pioneer.",
+                    heroButton: "Meet the Team",
+                    visionTitle: "NASA's Vision and Mission",
+                    visionMission: "Official Mission:",
+                    visionScience: "Scientific Vision:",
+                    visionValues: "Institutional Values:",
+                    visionInterpretation: "Interpretation:",
+                    visionSuggested: "Suggested Vision:",
+                    visionSummary: "Mission Summary:",
+                    imagesTitle: "Images & Simulation",
+                    challengesTitle: "Key Challenges and Questions",
+                    challenge1Title: "1. Coexistence in Space",
+                    challenge1Desc: "Respect personal space, clear communication, and shared tasks.",
+                    challenge2Title: "2. Materials on Mars",
+                    challenge2Desc: "Pressed regolith, inflatables, and light alloys like aluminum.",
+                    challenge3Title: "3. Solar Storms",
+                    challenge3Desc: "Thick walls with regolith or water, reinforced safe room, and electrical shielding.",
+                    challenge4Title: "4. Daily Life in the Habitat",
+                    challenge4Desc: "Strict routine, controlled resources, and greater psychological pressure.",
+                    techTitle: "Key Habitat Technologies",
+                    tech1Title: "Advanced Life Support (ECLSS)",
+                    tech1Desc: "Our Environmental Control and Life Support System (ECLSS) recycles 98% of water, regenerates oxygen from exhaled CO₂, and manages waste to produce nutrients for hydroponic crops. It's a closed ecosystem in miniature.",
+                    tech2Title: "Sustainable Power Generation",
+                    tech2Desc: "We use high-efficiency thin-film solar panels, designed to capture Mars' diffuse sunlight, supplemented by a small Radioisotope Thermoelectric Generator (RTG) for night and dust storm power.",
+                    tech3Title: "3D Printing with Regolith",
+                    tech3Desc: "The main habitat structure is printed in-situ using Martian regolith (the local soil) mixed with a recyclable polymer. This drastically reduces the mass that needs to be launched from Earth, making the mission cheaper.",
+                    timelineTitle: "ORION Project Timeline",
+                    timeline1Title: "Phase 1: Conceptualization",
+                    timeline1Desc: "Defining project goals, researching existing technologies, and forming the core team during the NASA Space Apps Challenge.",
+                    timeline2Title: "Phase 2: Design & Simulation",
+                    timeline2Desc: "Creating 3D models of the habitat, simulating Martian conditions, and optimizing life support and power systems.",
+                    timeline3Title: "Phase 3: Scaled Prototyping",
+                    timeline3Desc: "Building a 1:10 scale prototype using 3D printers and materials analogous to Martian regolith to test structural integrity.",
+                    timeline4Title: "Phase 4: Presentation & Future",
+                    timeline4Desc: "Presenting the results and prototype. Planning for future iterations and seeking collaborators to take the project to the next level.",
+                    generalInfoTitle: "General Information",
+                    generalInfoP1: "The NASA Space Apps Challenge is a global annual hackathon organized by NASA to bring together scientists, engineers, developers, designers and enthusiasts to solve real-world challenges using open data from NASA and partner agencies.",
+                    generalInfoP2: "In 2025 the motto is: “Learn, Launch, Lead”.",
+                    generalInfoP3: "Official dates: October 4 & 5, 2025 in over 160 countries and cities worldwide.",
+                    generalInfoP4: "Projects have 48 hours to respond to challenges using NASA’s satellite and scientific data.",
+                    generalInfoP5: "Participation is free and open to everyone.",
+                    neivaDetailsTitle: "Details for Neiva, Colombia",
+                    neivaDetailsP1: "For the first time, Neiva will be an official host of NASA Space Apps Challenge Neiva 2025.",
+                    neivaDetailsP2: "Local dates: October 4 to 6, 2025, a continuous 48-hour event.",
+                    neivaDetailsP3: "Venue: Chamber of Commerce of Huila – Business Center, Calle 21 Sur N° 25-41 Sur.",
+                    neivaDetailsP4: "Registration opens July 17, 2025.",
+                    neivaDetailsP5: "Participation: individual or teams of up to 5.",
+                    neivaDetailsP6: "“For the first time in history, Neiva will host NASA Space Apps Challenge.”",
+                    partnersTitle: "Our Collaborators",
+                    contactTitle: "Join the Mission",
+                    formName: "Full Name",
+                    formEmail: "Email Address",
+                    formMessage: "Message",
+                    formSubmit: "Send Message",
+                    footerAbout: "About ORION",
+                    footerAboutDesc: "A project born at the NASA Space Apps Challenge 2025 in Neiva, Colombia, with a mission to inspire and educate about the future of space exploration.",
+                    footerLinks: "Quick Links",
+                    footerSocial: "Follow Us",
+                    footerSocialDesc: "Stay up to date with our progress."
+                },
+                es: {
+                    pageTitle: "Tu hogar en el espacio",
+                    navHome: "Inicio",
+                    navMembers: "Integrantes",
+                    navProject: "Nuestro proyecto",
+                    heroTitle: "Tu hogar en el espacio",
+                    heroSubtitle: "Una plataforma educativa para explorar, diseñar y construir el futuro de la humanidad en Marte. Únete al reto y conviértete en un pionero espacial.",
+                    heroButton: "Equipo de trabajo",
+                    visionTitle: "Visión y Misión de la NASA",
+                    visionMission: "Misión oficial:",
+                    visionScience: "Visión científica:",
+                    visionValues: "Valores institucionales:",
+                    visionInterpretation: "Interpretación en español:",
+                    visionSuggested: "Visión sugerida:",
+                    visionSummary: "Misión resumida:",
+                    imagesTitle: "Imágenes & Simulación",
+                    challengesTitle: "Retos y preguntas clave",
+                    challenge1Title: "1. Convivencia en el espacio",
+                    challenge1Desc: "Respetar el espacio personal, comunicación clara y tareas compartidas.",
+                    challenge2Title: "2. Materiales en Marte",
+                    challenge2Desc: "Regolito prensado, inflables y aleaciones ligeras como aluminio.",
+                    challenge3Title: "3. Tormentas solares",
+                    challenge3Desc: "Paredes gruesas con regolito o agua, sala segura reforzada y blindaje eléctrico.",
+                    challenge4Title: "4. Vida diaria en el hábitat",
+                    challenge4Desc: "Rutina estricta, recursos controlados y presión psicológica mayor.",
+                    techTitle: "Tecnologías Clave del Hábitat",
+                    tech1Title: "Soporte Vital Avanzado (ECLSS)",
+                    tech1Desc: "Nuestro sistema de Soporte Vital y Control Ambiental (ECLSS) recicla el 98% del agua, regenera el oxígeno a partir del CO₂ exhalado y gestiona los residuos para producir nutrientes para cultivos hidropónicos. Es un ecosistema cerrado en miniatura.",
+                    tech2Title: "Generación de Energía Sostenible",
+                    tech2Desc: "Utilizamos paneles solares de película delgada de alta eficiencia, diseñados para capturar la luz solar difusa de Marte, complementados con un pequeño generador de radioisótopos (RTG) para energía nocturna y durante tormentas de polvo.",
+                    tech3Title: "Construcción con Impresión 3D y Regolito",
+                    tech3Desc: "La estructura principal del hábitat se imprime in-situ utilizando regolito marciano (la tierra local) mezclado con un polímero reciclable. Esto reduce drásticamente la masa que necesita ser lanzada desde la Tierra, abaratando la misión.",
+                    timelineTitle: "Línea de Tiempo del Proyecto ORION",
+                    timeline1Title: "Fase 1: Conceptualización",
+                    timeline1Desc: "Definición de los objetivos del proyecto, investigación de tecnologías existentes y formación del equipo principal durante el NASA Space Apps Challenge.",
+                    timeline2Title: "Fase 2: Diseño y Simulación",
+                    timeline2Desc: "Creación de los modelos 3D del hábitat, simulación de las condiciones marcianas y optimización de los sistemas de soporte vital y energía.",
+                    timeline3Title: "Fase 3: Prototipado a Escala",
+                    timeline3Desc: "Construcción de un prototipo a escala 1:10 utilizando impresoras 3D y materiales análogos al regolito marciano para probar la integridad estructural.",
+                    timeline4Title: "Fase 4: Presentación y Futuro",
+                    timeline4Desc: "Presentación de los resultados y el prototipo. Planificación de futuras iteraciones y búsqueda de colaboradores para llevar el proyecto al siguiente nivel.",
+                    generalInfoTitle: "Información General",
+                    generalInfoP1: "El NASA Space Apps Challenge es un hackatón global anual organizado por la NASA que convoca a científicos, ingenieros, desarrolladores, diseñadores y entusiastas para resolver retos reales usando datos abiertos de la NASA y agencias asociadas.",
+                    generalInfoP2: "En 2025 el lema es: “Learn, Launch, Lead”.",
+                    generalInfoP3: "Fechas oficiales: 4 y 5 de octubre de 2025, en más de 160 países y ciudades del mundo.",
+                    generalInfoP4: "Los proyectos tienen 48 horas para responder a los retos usando datos satelitales y científicos de la NASA.",
+                    generalInfoP5: "La participación es gratuita y abierta a todo público.",
+                    neivaDetailsTitle: "Detalles de Neiva, Colombia",
+                    neivaDetailsP1: "Por primera vez, Neiva será sede oficial en Colombia con el evento NASA Space Apps Challenge Neiva 2025.",
+                    neivaDetailsP2: "Fechas locales: 4 al 6 de octubre de 2025 con 48 horas continuas.",
+                    neivaDetailsP3: "Lugar: Cámara de Comercio del Huila – Centro Empresarial, Calle 21 Sur N° 25-41 Sur.",
+                    neivaDetailsP4: "Inscripciones: abiertas desde el 17 de julio de 2025.",
+                    neivaDetailsP5: "Participación: individual o en equipos de hasta 5 personas.",
+                    neivaDetailsP6: "“Por primera vez en la historia, Neiva será sede oficial del NASA Space Apps Challenge”.",
+                    partnersTitle: "Nuestros Colaboradores",
+                    contactTitle: "Únete a la Misión",
+                    formName: "Nombre Completo",
+                    formEmail: "Correo Electrónico",
+                    formMessage: "Mensaje",
+                    formSubmit: "Enviar Mensaje",
+                    footerAbout: "Sobre ORION",
+                    footerAboutDesc: "Un proyecto nacido en el NASA Space Apps Challenge 2025 en Neiva, Colombia, con la misión de inspirar y educar sobre el futuro de la exploración espacial.",
+                    footerLinks: "Enlaces Rápidos",
+                    footerSocial: "Síguenos",
+                    footerSocialDesc: "Mantente al día con nuestro progreso."
+                }
+            };
+
+            const languageSwitcher = document.getElementById('language-switcher');
+            const setLanguage = (lang) => {
+                document.documentElement.lang = lang;
+                document.querySelectorAll('[data-key]').forEach(el => {
+                    const key = el.getAttribute('data-key');
+                    if (translations[lang] && translations[lang][key]) {
+                        el.innerHTML = translations[lang][key];
+                    }
+                });
+            };
+
+            languageSwitcher.addEventListener('change', (e) => setLanguage(e.target.value));
+            setLanguage('es'); // Set default language
+
+            // --- LÓGICA PARA EL CARRUSEL DE IMÁGENES ---
+            const cinta = document.getElementById('cinta-animada');
+            let animationSpeed = 20; // Initial duration in seconds
+            cinta.style.animation = `moverVertical ${animationSpeed}s linear infinite`;
+
+            document.getElementById('masRapido').addEventListener('click', () => {
+                if (animationSpeed > 5) animationSpeed -= 5;
+                cinta.style.animation = `moverVertical ${animationSpeed}s linear infinite`;
+            });
+            document.getElementById('masLento').addEventListener('click', () => {
+                animationSpeed += 5;
+                cinta.style.animation = `moverVertical ${animationSpeed}s linear infinite`;
+            });
+            document.getElementById('pausa').addEventListener('click', () => {
+                cinta.style.animationPlayState = cinta.style.animationPlayState === 'paused' ? 'running' : 'paused';
+            });
+
+            // --- LÓGICA PARA EL ACORDEÓN ---
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    const content = item.querySelector('.accordion-content');
+                    if (item.classList.contains('active')) {
+                        item.classList.remove('active');
+                        content.style.maxHeight = '0';
+                    } else {
+                        // Opcional: cerrar otros items abiertos
+                        accordionItems.forEach(otherItem => {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.accordion-content').style.maxHeight = '0';
+                        });
+                        item.classList.add('active');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    }
+                });
+            });
+
+            // --- LÓGICA PARA ANIMACIONES DE SCROLL ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.hidden-for-animation').forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- LÓGICA PARA VALIDACIÓN DE FORMULARIO ---
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('¡Gracias por tu mensaje! Nos pondremos en contacto pronto.');
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>

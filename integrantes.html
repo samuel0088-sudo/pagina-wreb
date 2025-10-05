@@ -1,0 +1,354 @@
+code
+Html
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title data-key="pageTitle">Integrantes</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700&display=swap" rel="stylesheet" />
+    <style>
+      /* ---------- GLOBAL ---------- */
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        box-sizing: border-box;
+        font-family: "Montserrat", Arial, sans-serif;
+        color: #fff;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ---------- VIDEO DE FONDO ---------- */
+      #video-fondo {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        min-width: 100vw;
+        min-height: 100vh;
+        width: auto;
+        height: auto;
+        z-index: -2;
+        object-fit: cover;
+        opacity: 0.4;
+      }
+
+      /* Capa oscura sobre el video */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: -1;
+      }
+
+      /* ---------- NAVBAR ---------- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.6);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(10px);
+        padding: 0.8rem 1.25rem;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      nav .logo img {
+        height: 56px;
+        border-radius: 8px;
+      }
+
+      nav .menu {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-items: center; /* Añadido para alinear verticalmente */
+      }
+
+      nav .menu li a {
+        text-decoration: none;
+      }
+
+      nav .menu li a button {
+        --green: #1bfd9c;
+        font-size: 15px;
+        padding: 0.7em 1.8em;
+        border-radius: 0.6em;
+        border: 2px solid var(--green);
+        background: transparent;
+        color: var(--green);
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.4), 0 0 9px 3px rgba(27, 253, 156, 0.1);
+      }
+
+      nav .menu li a button:hover {
+        background: rgba(27, 253, 156, 0.2);
+        color: #aaffd0;
+      }
+
+      /* NUEVO: Estilos para el selector de idioma */
+      .language-selector select {
+          background: rgba(10,10,12,0.85);
+          color: #fff;
+          padding: 0.6em;
+          border: 1px solid var(--green);
+          border-radius: 0.6em;
+          cursor: pointer;
+          font-family: inherit;
+          font-size: 14px;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+      }
+      .language-selector option {
+          background: #000;
+      }
+
+
+      /* ---------- HERO ---------- */
+      .integrantes-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        padding: 4rem 1rem 2rem 1rem;
+      }
+
+      .integrantes-hero h1 {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 3.2em;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 0.4em;
+        color: #ffeb3b;
+        text-shadow: 0 0 15px #000, 0 0 30px #ffeb3b;
+      }
+
+      .integrantes-hero p {
+        width: 80%;
+        max-width: 700px;
+        color: #fffde4;
+        background: rgba(20, 20, 20, 0.6);
+        padding: 18px 24px;
+        border-radius: 20px;
+        box-shadow: 0 4px 24px #0006;
+        font-size: 1.15em;
+      }
+
+      /* ... (El resto de tu CSS original) ... */
+      .integrantes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; justify-items: center; max-width: 1200px; margin: 3rem auto; } .integrante-card { background: rgb(255, 255, 255); border-radius: 18px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8); padding: 1.5rem; text-align: center; width: 320px; backdrop-filter: blur(8px); transition: transform 0.3s ease, box-shadow 0.3s ease; overflow: hidden; position: relative; } .integrante-card:hover { transform: scale(1.1); box-shadow: 0 10px 45px rgba(255, 255, 255, 0.3); } .integrante-card img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid #ffcc00; box-shadow: 0 0 20px rgba(255, 204, 0, 0.4); margin-bottom: 15px; transition: transform 0.4s ease, box-shadow 0.4s ease; } .integrante-card:hover img { transform: scale(1.25); box-shadow: 0 0 40px rgba(255, 230, 0, 0.8); } .integrante-nombre { font-size: 1.4em; color: #ffcc00; font-weight: bold; margin-bottom: 6px; } .integrante-rol { color: #e0e0e0; font-style: italic; margin-bottom: 10px; } .caracteristicas { color: #fff; font-size: 0.95em; line-height: 1.6; text-align: left; background: rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px; } footer { margin-top: 60px; padding: 20px; background: rgba(10, 10, 15, 0.9); text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); } footer .menuinferior { list-style: none; display: flex; justify-content: center; gap: 2rem; padding: 0; } footer .menuinferior li a { color: #ffcc00; text-decoration: none; font-weight: 600; } footer .menuinferior li a:hover { color: #fff; } @media (max-width: 600px) { .integrantes-hero h1 { font-size: 2.3em; } .integrante-card img { width: 130px; height: 130px; } }
+    </style>
+  </head>
+
+  <body>
+    <!-- VIDEO DE FONDO -->
+    <video autoplay loop muted playsinline id="video-fondo">
+      <source src="img/WhatsApp Video 2025-09-30 at 10.15.12.mp4" type="video/mp4" />
+      Tu navegador no soporta el video de fondo.
+    </video>
+
+    <!-- NAVBAR -->
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="img/WhatsApp Image 2025-09-14 at 16.39.04.jpeg" alt="Logo" />
+        </div>
+        <ul class="menu">
+          <li><a href="index.html"><button data-key="navHome">Inicio</button></a></li>
+          <li><a href="integrantes.html"><button data-key="navMembers">Integrantes</button></a></li>
+          <li><a href="proyecto.html"><button data-key="navProject">Proyecto</button></a></li>
+          <!-- NUEVO: Selector de idioma -->
+          <li class="language-selector">
+              <select id="language-switcher">
+                  <option value="es">Español</option>
+                  <option value="en">English</option>
+              </select>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="integrantes-hero">
+      <h1 data-key="heroTitle">Integrantes</h1>
+      <p data-key="heroSubtitle">Este equipo está conformado por personas apasionadas por aprender, innovar y aportar soluciones. Nuestra fuerza está en la diversidad de ideas y en la convicción de que juntos podemos alcanzar grandes resultados.</p>
+    </section>
+
+    <!-- GRID DE INTEGRANTES -->
+    <section class="integrantes-grid">
+      <div class="integrante-card" style="background-image:url('img/ChatGPT Image 30 sept 2025, 11_15_21.png');">
+        <img src="img/WhatsApp Image 2025-09-24 at 20.06.39.jpeg" alt="Juan Sebastian Cortes Velandia" />
+        <div class="integrante-nombre">Juan Sebastian Cortes Velandia</div>
+        <div class="integrante-rol" data-key="role1">Investigador</div>
+        <div class="caracteristicas" data-key="char1">
+          Curiosidad y pensamiento crítico.<br />
+          Capacidad de análisis y síntesis de información.<br />
+          Organización en la búsqueda de datos confiables.<br />
+          Rigurosidad y objetividad.<br />
+          Comunicación clara de resultados.
+        </div>
+      </div>
+
+      <div class="integrante-card" style="background-image:url('img/Mercurio sobre un fondo estrellado.png');">
+        <img src="img/WhatsApp Image 2025-09-27 at 10.57.40.jpeg" alt="Juan Diego Moreno Ballen" />
+        <div class="integrante-nombre">Juan Diego Moreno Ballén</div>
+        <div class="integrante-rol" data-key="role2">Gestor de redes sociales</div>
+        <div class="caracteristicas" data-key="char2">
+          Creatividad para generar contenido atractivo.<br />
+          Conocimiento de plataformas digitales.<br />
+          Habilidad para interactuar con la comunidad.<br />
+          Estrategia de marketing digital.<br />
+          Capacidad de análisis de métricas.
+        </div>
+      </div>
+
+      <div class="integrante-card" style="background-image:url('img/ChatGPT Image 30 sept 2025, 11_12_23.png');">
+        <img src="img/WhatsApp Image 2025-09-27 at 10.57.40 (1).jpeg" alt="Sergio Alejandro Espinel Hernandez" />
+        <div class="integrante-nombre">Sergio Alejandro Espinel Hernandez</div>
+        <div class="integrante-rol" data-key="role3">Programador</div>
+        <div class="caracteristicas" data-key="char3">
+          Pensamiento lógico y analítico.<br />
+          Dominio de lenguajes de programación.<br />
+          Paciencia y atención al detalle.<br />
+          Capacidad para resolver problemas técnicos.<br />
+          Trabajo en conjunto con diseñadores e investigadores.
+        </div>
+      </div>
+
+      <div class="integrante-card" style="background-image:url('img/ChatGPT Image 30 sept 2025, 11_22_41.png');">
+        <img src="img/WhatsApp Image 2025-09-27 at 10.57.40 (2).jpeg" alt="Nicole Dayana Gamez Bermudez" />
+        <div class="integrante-nombre">Nicole Dayana Gámez Bermúdez</div>
+        <div class="integrante-rol" data-key="role4">Diseñadora artística</div>
+        <div class="caracteristicas" data-key="char4">
+          Imaginación y expresión personal.<br />
+          Habilidad en arte digital.<br />
+          Capacidad de representar ideas visualmente.<br />
+          Sensibilidad estética y cultural.<br />
+          Aporte de originalidad y estilo propio.
+        </div>
+      </div>
+
+      <div class="integrante-card" style="background-image:url('img/ChatGPT Image 30 sept 2025, 11_08_07.png');">
+        <img src="img/WhatsApp Image 2025-09-29 at 20.44.33.jpeg" alt="Juan Manuel Bonilla Jimenez" />
+        <div class="integrante-nombre">Juan Manuel Bonilla Jimenez</div>
+        <div class="integrante-rol" data-key="role5">Líder del proyecto</div>
+        <div class="caracteristicas" data-key="char5">
+          Capacidad para tomar decisiones.<br />
+          Habilidad para motivar y guiar al equipo.<br />
+          Comunicación clara y efectiva.<br />
+          Organización y visión estratégica.<br />
+          Resolución de conflictos.
+        </div>
+      </div>
+
+      <div class="integrante-card" style="background-image:url('img/ChatGPT Image 30 sept 2025, 11_40_20.png');">
+        <img src="img/WhatsApp Image 2025-09-29 at 09.00.53.jpeg" alt="Samuel Antonio Niño Cardenas" />
+        <div class="integrante-nombre">Samuel Antonio Niño Cardenas</div>
+        <div class="integrante-rol" data-key="role6">Programador web</div>
+        <div class="caracteristicas" data-key="char6">
+          Dominio de HTML, CSS y JavaScript.<br />
+          Conocimiento de bases de datos.<br />
+          Capacidad para crear sitios atractivos.<br />
+          Optimización UX/UI.<br />
+          Adaptación a nuevas tecnologías.
+        </div>
+      </div>
+    </section>
+
+    <section class="integrantes-grid">
+      <div class="integrante-card" style="background-image:url('img/ChatGPT Image 30 sept 2025, 11_15_21.png');">
+        <img src="img/b0272bb5-0458-4210-94e8-f68b2e6cc5e0.jpg" alt="" />
+        <div class="integrante-nombre" data-key="groupPhoto">Foto grupal en Space Challenge Neiva</div>
+      </div>
+    </section>
+
+    <!-- JAVASCRIPT AL FINAL DEL BODY -->
+    <script>
+        const translations = {
+            en: {
+                pageTitle: "Team Members",
+                navHome: "Home",
+                navMembers: "Team",
+                navProject: "Project",
+                heroTitle: "Team Members",
+                heroSubtitle: "This team is made up of people passionate about learning, innovating, and providing solutions. Our strength lies in the diversity of ideas and the conviction that together we can achieve great results.",
+                role1: "Researcher",
+                char1: "Curiosity and critical thinking.<br/>Ability to analyze and synthesize information.<br/>Organization in the search for reliable data.<br/>Rigor and objectivity.<br/>Clear communication of results.",
+                role2: "Social Media Manager",
+                char2: "Creativity to generate engaging content.<br/>Knowledge of digital platforms.<br/>Ability to interact with the community.<br/>Digital marketing strategy.<br/>Ability to analyze metrics.",
+                role3: "Programmer",
+                char3: "Logical and analytical thinking.<br/>Mastery of programming languages.<br/>Patience and attention to detail.<br/>Ability to solve technical problems.<br/>Collaboration with designers and researchers.",
+                role4: "Artistic Designer",
+                char4: "Imagination and personal expression.<br/>Skill in digital art.<br/>Ability to represent ideas visually.<br/>Aesthetic and cultural sensitivity.<br/>Contribution of originality and personal style.",
+                role5: "Project Leader",
+                char5: "Decision-making ability.<br/>Ability to motivate and guide the team.<br/>Clear and effective communication.<br/>Organization and strategic vision.<br/>Conflict resolution.",
+                role6: "Web Programmer",
+                char6: "Mastery of HTML, CSS, and JavaScript.<br/>Knowledge of databases.<br/>Ability to create attractive sites.<br/>UX/UI optimization.<br/>Adaptation to new technologies.",
+                groupPhoto: "Group photo at Space Challenge Neiva"
+            },
+            es: {
+                pageTitle: "Integrantes",
+                navHome: "Inicio",
+                navMembers: "Integrantes",
+                navProject: "Proyecto",
+                heroTitle: "Integrantes",
+                heroSubtitle: "Este equipo está conformado por personas apasionadas por aprender, innovar y aportar soluciones. Nuestra fuerza está en la diversidad de ideas y en la convicción de que juntos podemos alcanzar grandes resultados.",
+                role1: "Investigador",
+                char1: "Curiosidad y pensamiento crítico.<br />Capacidad de análisis y síntesis de información.<br />Organización en la búsqueda de datos confiables.<br />Rigurosidad y objetividad.<br />Comunicación clara de resultados.",
+                role2: "Gestor de redes sociales",
+                char2: "Creatividad para generar contenido atractivo.<br />Conocimiento de plataformas digitales.<br />Habilidad para interactuar con la comunidad.<br />Estrategia de marketing digital.<br />Capacidad de análisis de métricas.",
+                role3: "Programador",
+                char3: "Pensamiento lógico y analítico.<br />Dominio de lenguajes de programación.<br />Paciencia y atención al detalle.<br />Capacidad para resolver problemas técnicos.<br />Trabajo en conjunto con diseñadores e investigadores.",
+                role4: "Diseñadora artística",
+                char4: "Imaginación y expresión personal.<br />Habilidad en arte digital.<br />Capacidad de representar ideas visualmente.<br />Sensibilidad estética y cultural.<br />Aporte de originalidad y estilo propio.",
+                role5: "Líder del proyecto",
+                char5: "Capacidad para tomar decisiones.<br />Habilidad para motivar y guiar al equipo.<br />Comunicación clara y efectiva.<br />Organización y visión estratégica.<br />Resolución de conflictos.",
+                role6: "Programador web",
+                char6: "Dominio de HTML, CSS y JavaScript.<br />Conocimiento de bases de datos.<br />Capacidad para crear sitios atractivos.<br />Optimización UX/UI.<br />Adaptación a nuevas tecnologías.",
+                groupPhoto: "Foto grupal en Space Challenge Neiva"
+            }
+        };
+
+        const languageSwitcher = document.getElementById('language-switcher');
+
+        const setLanguage = (lang) => {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    // Usamos innerHTML para que las etiquetas <br> se interpreten correctamente
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+        };
+
+        languageSwitcher.addEventListener('change', (event) => {
+            setLanguage(event.target.value);
+        });
+    </script>
+  </body>
+</html>

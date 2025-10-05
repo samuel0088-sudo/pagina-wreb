@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title data-key="pageTitle">Nuestro Proyecto - ORION</title>
+
+    <!-- Fuente Locanita + Baloo2 como respaldo -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --yellow: #ffeb3b;
+        --green: #1bfd9c;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "Locanita";
+        src: url("fonts/Locanita.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      body {
+        font-family: "Locanita", "Baloo 2", sans-serif;
+        color: #fff;
+        overflow-x: hidden;
+        background: #000;
+      }
+
+      /* HEADER SUPERIOR */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 40px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .logo {
+        height: 60px;
+        border-radius: 8px;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* Botón animado */
+      nav button {
+        font-size: 15px;
+        padding: 0.7em 2em;
+        letter-spacing: 0.06em;
+        position: relative;
+        font-family: inherit;
+        border-radius: 0.6em;
+        overflow: hidden;
+        transition: all 0.3s;
+        line-height: 1.4em;
+        border: 2px solid var(--green);
+        background: linear-gradient( to right, rgba(27, 253, 156, 0.1) 1%, transparent 40%, transparent 60%, rgba(27, 253, 156, 0.1) 100% );
+        color: var(--green);
+        box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.4), 0 0 9px 3px rgba(27, 253, 156, 0.1);
+        cursor: pointer;
+      }
+      nav button:hover {
+        color: #82ffc9;
+        box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.6), 0 0 9px 3px rgba(27, 253, 156, 0.2);
+      }
+      nav button:before {
+        content: "";
+        position: absolute;
+        left: -4em;
+        width: 4em;
+        height: 100%;
+        top: 0;
+        transition: transform 0.4s ease-in-out;
+        background: linear-gradient( to right, transparent 1%, rgba(27, 253, 156, 0.1) 40%, rgba(27, 253, 156, 0.1) 60%, transparent 100% );
+      }
+      nav button:hover:before {
+        transform: translateX(15em);
+      }
+
+      /* Estilos para el selector de idioma */
+      .language-selector select {
+          background: rgba(10,10,12,0.85);
+          color: #fff;
+          padding: 0.6em;
+          border: 1px solid var(--green);
+          border-radius: 0.6em;
+          cursor: pointer;
+          font-family: inherit;
+          font-size: 14px;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+      }
+      .language-selector option {
+          background: #000;
+      }
+
+      section {
+        padding: 8rem 2rem 4rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      h2 { font-size: 2.5rem; text-align: center; margin-bottom: 2rem; color: var(--yellow); }
+      h3 { font-size: 1.8rem; margin: 2rem 0 1rem; color: var(--yellow); }
+      p { font-size: 1.3rem; line-height: 1.8; color: #ddd; margin-bottom: 1.5rem; }
+
+      #proyecto { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(6px); border-radius: 12px; padding: 2rem; }
+      .descargar { display: flex; justify-content: center; margin-top: 2rem; }
+      .descargar a { background: #ffeb3b; color: #000; font-weight: bold; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-size: 1.2rem; transition: all 0.3s; }
+      .descargar a:hover { background: #fff176; transform: scale(1.05); }
+      .detalles { margin-top: 3rem; font-size: 1.2rem; line-height: 1.8; }
+
+      /* --- ESTILOS PARA LA ANIMACIÓN --- */
+      #controles {
+        text-align: center;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(6px);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-top: 2rem;
+      }
+      .animacion-controles img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        margin-top: 1.5rem;
+        border: 2px solid var(--yellow);
+        box-shadow: 0 0 20px rgba(255, 235, 59, 0.3);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- VIDEO DE FONDO -->
+    <video
+      autoplay loop muted playsinline
+      style="position: fixed; top: 0; left: 0; min-width: 100%; min-height: 100%; object-fit: cover; z-index: -1"
+    >
+      <source src="img/WhatsApp Video 2025-09-30 at 10.15.12.mp4" type="video/mp4" />
+    </video>
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo-container">
+        <img src="img/orion-logo.png" alt="Logo ORION" class="logo" />
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html"><button data-key="navHome">Inicio</button></a></li>
+          <li><a href="integrantes.html"><button data-key="navMembers">Integrantes</button></a></li>
+          <li><a href="proyecto.html"><button data-key="navProject">Nuestro Proyecto</button></a></li>
+          <li class="language-selector">
+              <select id="language-switcher">
+                  <option value="es">Español</option>
+                  <option value="en">English</option>
+              </select>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- SECCIÓN PROYECTO -->
+    <section id="proyecto">
+      <h2 data-key="title">Proyecto ORION</h2>
+      <p data-key="p1">
+        ORION es una propuesta innovadora creada para el NASA Space Apps
+        Challenge. Nuestro objetivo es desarrollar un hábitat espacial modular y
+        autosuficiente, diseñado para las condiciones extremas de Marte. Este
+        proyecto busca inspirar a nuevas generaciones a soñar con la
+        exploración, la tecnología y la sostenibilidad interplanetaria.
+      </p>
+
+      <h3 data-key="subtitle1">Objetivos del Proyecto</h3>
+      <p data-key="p2">
+        - Diseñar un sistema habitable adaptable y eficiente.<br />
+        - Implementar tecnologías sostenibles que optimicen recursos.<br />
+        - Fomentar el trabajo en equipo y la educación STEM.<br />
+        - Generar impacto positivo desde los más pequeños hasta los adultos,
+        creando conciencia sobre el futuro espacial.
+      </p>
+
+      <h3 data-key="subtitle2">Detalles del Proyecto ORION</h3>
+      <div class="detalles">
+        <p data-key="p3">
+          El proyecto se fundamenta en la creación de un entorno capaz de
+          sostener la vida humana fuera de la Tierra. ORION aprovecha la energía
+          solar, sistemas de reciclaje de agua y aire, y materiales locales
+          como el regolito marciano para su construcción.
+        </p>
+        <p data-key="p4">
+          Además, busca generar un impacto educativo y social, permitiendo que
+          niños, jóvenes y adultos comprendan los retos y las oportunidades de
+          la vida más allá de nuestro planeta. La constelación de Orión, símbolo
+          del nombre, representa la guía, la exploración y el espíritu humano
+          que busca ir más allá de los límites conocidos.
+        </p>
+        <p data-key="p5">
+          Este proyecto no solo responde a un reto de ingeniería, sino también a
+          uno humano: cómo vivir, colaborar y prosperar en nuevos mundos.
+        </p>
+      </div>
+
+      <!-- BOTÓN DESCARGAR Y VER DOCUMENTO -->
+      <div class="descargar">
+        <a data-key="button"
+          href="ORION[1].pdf"
+          download="Proyecto_ORION.pdf"
+          onclick="setTimeout(() => { window.open('ORION[1].pdf', '_blank'); }, 1000);"
+          >📘 Ver Proyecto Escrito</a
+        >
+      </div>
+    </section>
+
+    <script>
+      // --- LÓGICA DE TRADUCCIÓN Y ANIMACIÓN ---
+      const translations = {
+        en: {
+            pageTitle: "Our Project - ORION",
+            navHome: "Home",
+            navMembers: "Team",
+            navProject: "Our Project",
+            title: "ORION Project",
+            p1: "ORION is an innovative proposal created for the NASA Space Apps Challenge. Our goal is to develop a modular and self-sufficient space habitat, designed for the extreme conditions of Mars. This project seeks to inspire new generations to dream of exploration, technology, and interplanetary sustainability.",
+            subtitle1: "Project Objectives",
+            p2: "- Design an adaptable and efficient habitable system.<br/>- Implement sustainable technologies that optimize resources.<br/>- Promote teamwork and STEM education.<br/>- Generate a positive impact from the youngest to adults, raising awareness about the future of space.",
+            subtitle2: "ORION Project Details",
+            p3: "The project is based on creating an environment capable of sustaining human life outside of Earth. ORION utilizes solar energy, water and air recycling systems, and local materials like Martian regolith for its construction.",
+            p4: "Furthermore, it aims to generate an educational and social impact, allowing children, youth, and adults to understand the challenges and opportunities of life beyond our planet. The Orion constellation, the symbol behind the name, represents guidance, exploration, and the human spirit that seeks to go beyond known limits.",
+            p5: "This project responds not only to an engineering challenge but also to a human one: how to live, collaborate, and thrive in new worlds.",
+            button: "📘 View Written Project",
+            controlsTitle: "Simulation Controls",
+            controlsDesc: "To explore our ORION habitat interactively, use the following controls. Get ready for your mission to Mars!"
+        },
+        es: {
+            pageTitle: "Nuestro Proyecto - ORION",
+            navHome: "Inicio",
+            navMembers: "Integrantes",
+            navProject: "Nuestro Proyecto",
+            title: "Proyecto ORION",
+            p1: "ORION es una propuesta innovadora creada para el NASA Space Apps Challenge. Nuestro objetivo es desarrollar un hábitat espacial modular y autosuficiente, diseñado para las condiciones extremas de Marte. Este proyecto busca inspirar a nuevas generaciones a soñar con la exploración, la tecnología y la sostenibilidad interplanetaria.",
+            subtitle1: "Objetivos del Proyecto",
+            p2: "- Diseñar un sistema habitable adaptable y eficiente.<br />- Implementar tecnologías sostenibles que optimicen recursos.<br />- Fomentar el trabajo en equipo y la educación STEM.<br />- Generar impacto positivo desde los más pequeños hasta los adultos, creando conciencia sobre el futuro espacial.",
+            subtitle2: "Detalles del Proyecto ORION",
+            p3: "El proyecto se fundamenta en la creación de un entorno capaz de sostener la vida humana fuera de la Tierra. ORION aprovecha la energía solar, sistemas de reciclaje de agua y aire, y materiales locales como el regolito marciano para su construcción.",
+            p4: "Además, busca generar un impacto educativo y social, permitiendo que niños, jóvenes y adultos comprendan los retos y las oportunidades de la vida más allá de nuestro planeta. La constelación de Orión, símbolo del nombre, representa la guía, la exploración y el espíritu humano que busca ir más allá de los límites conocidos.",
+            p5: "Este proyecto no solo responde a un reto de ingeniería, sino también a uno humano: cómo vivir, colaborar y prosperar en nuevos mundos.",
+            button: "📘 Ver Proyecto Escrito",
+            controlsTitle: "Controles de la Simulación",
+            controlsDesc: "Para explorar nuestro hábitat ORION de manera interactiva, utiliza los siguientes controles. ¡Prepárate para tu misión en Marte!"
+        }
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        // Animación al cargar
+        document.body.style.opacity = "0";
+        document.body.style.transition = "opacity 1s ease";
+        setTimeout(() => (document.body.style.opacity = "1"), 100);
+
+        // Lógica del traductor
+        const languageSwitcher = document.getElementById('language-switcher');
+        const setLanguage = (lang) => {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+        };
+
+        languageSwitcher.addEventListener('change', (event) => {
+            setLanguage(event.target.value);
+        });
+
+        // Cargar idioma por defecto
+        setLanguage('es');
+      });
+    </script>
+  </body>
+</html>
